@@ -74,27 +74,27 @@ services:
       redis:
         condition: service_healthy
 
-  # MJ 图片中转的浏览器过盾助手（独立 sidecar，主镜像不变）。
+  # MJ 图片中转的浏览器过盾助手
   # 后台【系统设置 - Midjourney】「浏览器过盾助手」填 http://share-mjcdn-browser:38400 或反代地址后启用；
-  # 助手自动使用主服务配置里的「代理地址」，不需要在这里单独配代理。
-  # 镜像由 ai-share-server 仓库的 mjcdn-browser workflow 手动触发构建推 latest；更新时 docker compose pull mjcdn-browser && docker compose up -d --force-recreate mjcdn-browser
-  mjcdn-browser:
-    image: jurieo/mjcdn-browser:latest
-    restart: always
-    container_name: share-mjcdn-browser
-    ports:
-      - 127.0.0.1:38400:38400
-    environment:
-      TZ: Asia/Shanghai
-      LISTEN_ADDR: "0.0.0.0:38400"
-      CHROME_PATH: /usr/bin/chromium
-      USER_DATA_DIR: /data/profile
-      HEADLESS: "false"
-    volumes:
-      - ./data/mjcdn-browser:/data
-    shm_size: "1024mb"
-    labels:
-      - "com.centurylinklabs.watchtower.scope=jurieo-chatgpt-share-web"
+  # 助手可使用主服务配置里的「代理地址」，也可以在这里单独配代理。
+  # 需要mj过盾，请取消下面的注释
+  # mjcdn-browser:
+  #   image: jurieo/mjcdn-browser:latest
+  #   restart: always
+  #   container_name: share-mjcdn-browser
+  #   ports:
+  #     - 127.0.0.1:38400:38400
+  #   environment:
+  #     TZ: Asia/Shanghai
+  #     LISTEN_ADDR: "0.0.0.0:38400"
+  #     CHROME_PATH: /usr/bin/chromium
+  #     USER_DATA_DIR: /data/profile
+  #     HEADLESS: "false"
+  #   volumes:
+  #     - ./data/mjcdn-browser:/data
+  #   shm_size: "1024mb"
+  #   labels:
+  #     - "com.centurylinklabs.watchtower.scope=jurieo-chatgpt-share-web"
 
   watchtower:
     # image: ghcr.io/nicholas-fedor/watchtower:latest
