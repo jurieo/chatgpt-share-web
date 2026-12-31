@@ -77,7 +77,7 @@ services:
   # MJ 图片中转的浏览器过盾助手
   # 后台【系统设置 - Midjourney】「浏览器过盾助手」填 http://share-mjcdn-browser:38400 或反代地址后启用；
   # 助手可使用主服务配置里的「代理地址」，也可以在这里单独配代理。
-  # 需要mj过盾，请取消下面的注释
+  # 需要mj过盾，请取消下面的注释,然后重启share。终端执行【sharectl restart】
   # mjcdn-browser:
   #   image: jurieo/mjcdn-browser:latest
   #   restart: always
